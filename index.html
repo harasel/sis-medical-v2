@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIS Medical — Visual Identity Refresh Preview</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/index.min.css">
+<style>
+  /* ===== DESIGN TOKENS ===== */
+  :root {
+    --color-primary: #005BAA;
+    --color-primary-dark: #003D73;
+    --color-primary-light: #1E73BE;
+    --color-accent-red: #C8102E;
+    --color-accent-gold: #F2A900;
+    --color-dark: #1A1F2E;
+    --color-gray-900: #2C3142;
+    --color-gray-700: #4A5068;
+    --color-gray-500: #8B92A8;
+    --color-gray-300: #C8CDD8;
+    --color-gray-100: #F0F2F7;
+    --color-white: #FFFFFF;
+    --color-bg-soft: #F7F9FC;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --shadow-sm: 0 1px 2px rgba(0, 91, 170, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 91, 170, 0.08);
+    --shadow-lg: 0 12px 40px rgba(0, 91, 170, 0.12);
+    --shadow-xl: 0 24px 64px rgba(0, 91, 170, 0.16);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-gray-900);
+    background: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== NAVIGATION ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,91,170,0.08);
+    transition: var(--transition);
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 32px; height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 18px;
+    box-shadow: 0 4px 12px rgba(0,91,170,0.3);
+  }
+  .nav-logo-text {
+    font-size: 18px; font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo-text span { color: var(--color-gray-700); font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-link {
+    font-size: 14px; font-weight: 500; color: var(--color-gray-700);
+    transition: var(--transition); position: relative;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--color-primary);
+    transition: var(--transition);
+  }
+  .nav-link:hover { color: var(--color-primary); }
+  .nav-link:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 10px 22px;
+    background: var(--color-primary);
+    color: white; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0,91,170,0.25);
+  }
+  .nav-cta:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,91,170,0.35);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 32px 80px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F7F9FC 0%, #E8EFF8 50%, #D4E3F5 100%);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/1a151d2b2-d905-41f9-82b0-47d593e7eedc.png');
+    background-size: cover; background-position: center;
+    opacity: 0.5;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(247,249,252,0.95) 0%, rgba(247,249,252,0.7) 40%, transparent 100%);
+  }
+  .hero-inner {
+    max-width: 1320px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0,91,170,0.08);
+    border: 1px solid rgba(0,91,170,0.15);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--color-accent-red);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero-title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+  }
+  .hero-title .accent { color: var(--color-primary); }
+  .hero-title .red { color: var(--color-accent-red); }
+  .hero-subtitle {
+    font-size: 18px; color: var(--color-gray-700);
+    max-width: 480px; margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 600;
+    transition: var(--transition); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: none; font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--color-primary); color: white;
+    box-shadow: 0 4px 16px rgba(0,91,170,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,91,170,0.4);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--color-gray-700);
+    border: 1.5px solid var(--color-gray-300);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+  }
+  .hero-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hero-visual:hover img { transform: scale(1.05); }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(0,91,170,0.15) 100%);
+    z-index: 1; pointer-events: none;
+  }
+  .hero-stats {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    display: flex; gap: 16px; z-index: 2;
+  }
+  .hero-stat {
+    flex: 1; padding: 16px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+  .hero-stat-value {
+    font-size: 22px; font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+  }
+  .hero-stat-label {
+    font-size: 11px; color: var(--color-gray-500);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    font-weight: 600; margin-top: 2px;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  .section { padding: 100px 32px; }
+  .section-inner { max-width: 1320px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-label {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; position: absolute; top: 50%;
+    width: 24px; height: 1px; background: var(--color-primary);
+  }
+  .section-label::before { right: calc(100% + 12px); }
+  .section-label::after { left: calc(100% + 12px); }
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800; letter-spacing: -0.025em;
+    color: var(--color-dark); line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 17px; color: var(--color-gray-700);
+    max-width: 640px; margin: 0 auto;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products { background: var(--color-bg-soft); }
+  .product-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .product-card {
+    background: white; border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid rgba(0,91,170,0.06);
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+  .product-image {
+    aspect-ratio: 4/3; overflow: hidden;
+    background: linear-gradient(135deg, #E8EFF8, #D4E3F5);
+    position: relative;
+  }
+  .product-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .product-card:hover .product-image img { transform: scale(1.08); }
+  .product-tag {
+    position: absolute; top: 16px; left: 16px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--color-primary);
+  }
+  .product-body { padding: 28px; }
+  .product-name {
+    font-size: 22px; font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--color-dark); margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 14px; color: var(--color-gray-700);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+  .product-meta {
+    display: flex; gap: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-gray-100);
+  }
+  .product-meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--color-gray-500);
+    font-weight: 500;
+  }
+  .product-meta-item svg { color: var(--color-primary); }
+
+  /* ===== FEATURES / ICONS ===== */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    padding: 32px 24px;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-gray-100);
+    transition: var(--transition);
+    text-align: center;
+  }
+  .feature-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+  .feature-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, rgba(0,91,170,0.08), rgba(30,115,190,0.08));
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+  }
+  .feature-card:hover .feature-icon {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    transform: scale(1.1);
+  }
+  .feature-card:hover .feature-icon svg { color: white; }
+  .feature-icon svg {
+    width: 28px; height: 28px;
+    color: var(--color-primary);
+    transition: var(--transition);
+  }
+  .feature-title {
+    font-size: 15px; font-weight: 700;
+    color: var(--color-dark); margin-bottom: 8px;
+  }
+  .feature-desc {
+    font-size: 13px; color: var(--color-gray-500);
+    line-height: 1.6;
+  }
+
+  /* ===== STYLE GUIDE ===== */
+  .style-guide { background: var(--color-bg-soft); }
+  .sg-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .sg-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-gray-100);
+  }
+  .sg-card-title {
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--color-gray-500);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sg-card-title::before {
+    content: ''; width: 4px; height: 16px;
+    background: var(--color-primary);
+    border-radius: 2px;
+  }
+  .color-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .color-swatch {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+  .color-swatch:hover { transform: scale(1.05); box-shadow: var(--shadow-md); }
+  .color-swatch-block { aspect-ratio: 1; }
+  .color-swatch-info {
+    padding: 10px; background: white;
+    font-size: 11px; font-weight: 600;
+    color: var(--color-gray-700);
+  }
+  .color-swatch-info span { display: block; color: var(--color-gray-500); font-weight: 500; }
+  .typo-sample { margin-bottom: 20px; }
+  .typo-sample:last-child { margin-bottom: 0; }
+  .typo-label {
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--color-gray-500); margin-bottom: 6px;
+  }
+  .typo-display { font-size: 32px; font-weight: 800; color: var(--color-dark); letter-spacing: -0.025em; }
+  .typo-heading { font-size: 22px; font-weight: 700; color: var(--color-dark); letter-spacing: -0.015em; }
+  .typo-body { font-size: 15px; color: var(--color-gray-700); }
+  .typo-caption { font-size: 12px; color: var(--color-gray-500); font-weight: 500; }
+
+  /* ===== IMAGE TREATMENT ===== */
+  .treatment-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .treatment-item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .treatment-item img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .treatment-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 10px 14px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white; font-size: 11px; font-weight: 600;
+  }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    padding: 80px 32px;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url('https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/1a151d2b2-d905-41f9-82b0-47d593e7eedc.png');
+    background-size: cover; opacity: 0.15;
+  }
+  .cta-inner {
+    max-width: 800px; margin: 0 auto;
+    text-align: center; position: relative; z-index: 2;
+  }
+  .cta-title {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800; color: white;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .cta-desc {
+    font-size: 17px; color: rgba(255,255,255,0.85);
+    margin-bottom: 32px;
+  }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--color-primary);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .btn-outline-white {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+  .btn-outline-white:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: white;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 64px 32px 32px;
+    background: var(--color-dark);
+    color: var(--color-gray-300);
+  }
+  .footer-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-mark {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800;
+  }
+  .footer-brand-text { color: white; font-size: 16px; font-weight: 700; }
+  .footer-desc {
+    font-size: 13px; color: var(--color-gray-500);
+    line-height: 1.7; max-width: 320px;
+  }
+  .footer-col-title {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: white; margin-bottom: 20px;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-link {
+    font-size: 13px; color: var(--color-gray-500);
+    transition: var(--transition);
+  }
+  .footer-link:hover { color: white; }
+  .footer-bottom {
+    max-width: 1320px; margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--color-gray-500);
+  }
+  .footer-made-in {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600; color: var(--color-gray-300);
+  }
+  .flag-bar {
+    display: flex; width: 24px; height: 14px;
+    border-radius: 2px; overflow: hidden;
+  }
+  .flag-bar span { flex: 1; }
+  .flag-black { background: #000; }
+  .flag-red { background: #DD0000; }
+  .flag-gold { background: #FFCC00; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { max-width: 500px; margin: 0 auto; }
+    .product-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .sg-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .section { padding: 64px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .treatment-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-mark">S</div>
+      <div class="nav-logo-text">SIS <span>MEDICAL</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#features" class="nav-link">Technology</a>
+      <a href="#style-guide" class="nav-link">Brand Guide</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#" class="nav-cta">Request Catalog</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Visual Identity Refresh · 2026
+      </div>
+      <h1 class="hero-title">
+        German Engineering.<br>
+        <span class="accent">Better</span> <span class="red">Outcomes.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Precision-engineered orthopedic implants designed for surgeons who demand excellence. The XLOC® Poly system sets a new standard in fracture fixation.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary">
+          Explore XLOC® Poly
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-ghost">View Style Guide</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/1f5ab0209-882b-4cad-afc6-170d87e6fdb5.png" alt="XLOC Poly orthopedic implants" loading="eager">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">XLOC®</div>
+          <div class="hero-stat-label">Poly System</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">ISO</div>
+          <div class="hero-stat-label">13485 Certified</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">DE</div>
+          <div class="hero-stat-label">Made in Germany</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section products" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Product Portfolio</div>
+      <h2 class="section-title">XLOC® Poly System</h2>
+      <p class="section-desc">A comprehensive range of anatomically contoured plates and locking screws engineered for superior fracture fixation across multiple skeletal sites.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-up">
+        <div class="product-image">
+          <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/185560dea-585d-45dc-9fc0-865bfe4ae0d6.png" alt="XLOC Poly Fibula Plate" loading="lazy">
+          <div class="product-tag">Fibula</div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">XLOC® Poly Fibula</h3>
+          <p class="product-desc">Anatomically pre-contoured distal fibula plates with polyaxial locking technology for precise angular stability in complex fracture patterns.</p>
+          <div class="product-meta">
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              Polyaxial Locking
+            </div>
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Titanium Alloy
+            </div>
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              CE / FDA
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up delay-1">
+        <div class="product-image">
+          <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/149865596-2c1e-4e1e-8b35-6d1098bbf5a2.png" alt="XLOC Poly Radius Plate" loading="lazy">
+          <div class="product-tag">Radius</div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">XLOC® Poly Radius</h3>
+          <p class="product-desc">Volar distal radius plates featuring optimized screw trajectories and low-profile design for minimal soft-tissue irritation.</p>
+          <div class="product-meta">
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              Polyaxial Locking
+            </div>
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Low Profile
+            </div>
+            <div class="product-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              CE / FDA
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES / ICONS ===== -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Why SIS Medical</div>
+      <h2 class="section-title">Engineered for Excellence</h2>
+      <p class="section-desc">Every component reflects our commitment to surgical precision, biocompatibility, and long-term patient outcomes.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h4 class="feature-title">CE & FDA Certified</h4>
+        <p class="feature-desc">Full regulatory compliance across EU and US markets with ISO 13485 quality management.</p>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h4 class="feature-title">German Precision</h4>
+        <p class="feature-desc">Manufactured in Germany with CNC-machined titanium alloy for uncompromising tolerances.</p>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h4 class="feature-title">Polyaxial Technology</h4>
+        <p class="feature-desc">±15° angular freedom per screw for patient-specific fixation without compromising stability.</p>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h4 class="feature-title">Surgeon Support</h4>
+        <p class="feature-desc">Dedicated clinical specialists and comprehensive surgical technique guides for every system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STYLE GUIDE ===== -->
+<section class="section style-guide" id="style-guide">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Style Reference</div>
+      <h2 class="section-title">Corporate Identity Guidelines</h2>
+      <p class="section-desc">A concise reference for color usage, typography, image treatment and placement to ensure consistency across all future content updates.</p>
+    </div>
+    <div class="sg-grid">
+      <!-- Color Palette -->
+      <div class="sg-card fade-up">
+        <div class="sg-card-title">Color Palette</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #005BAA;"></div>
+            <div class="color-swatch-info">Primary Blue<span>#005BAA</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #1E73BE;"></div>
+            <div class="color-swatch-info">Light Blue<span>#1E73BE</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #003D73;"></div>
+            <div class="color-swatch-info">Dark Blue<span>#003D73</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #C8102E;"></div>
+            <div class="color-swatch-info">Accent Red<span>#C8102E</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #F2A900;"></div>
+            <div class="color-swatch-info">Accent Gold<span>#F2A900</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #1A1F2E;"></div>
+            <div class="color-swatch-info">Dark Ink<span>#1A1F2E</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #4A5068;"></div>
+            <div class="color-swatch-info">Gray 700<span>#4A5068</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: #F0F2F7;"></div>
+            <div class="color-swatch-info">Soft BG<span>#F0F2F7</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-block" style="background: linear-gradient(135deg, #F7F9FC, #D4E3F5);"></div>
+            <div class="color-swatch-info">Hero Gradient<span>Blue-White</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="sg-card fade-up delay-1">
+        <div class="sg-card-title">Typography · Inter</div>
+        <div class="typo-sample">
+          <div class="typo-label">Display · 800 / -0.025em</div>
+          <div class="typo-display">German Engineering.</div>
+        </div>
+        <div class="typo-sample">
+          <div class="typo-label">Heading · 700 / -0.015em</div>
+          <div class="typo-heading">Better Outcomes.</div>
+        </div>
+        <div class="typo-sample">
+          <div class="typo-label">Body · 400 / 1.6 leading</div>
+          <div class="typo-body">Precision-engineered orthopedic implants designed for surgeons who demand excellence.</div>
+        </div>
+        <div class="typo-sample">
+          <div class="typo-label">Caption · 500 / uppercase</div>
+          <div class="typo-caption">XLOC® POLY FIBULA · PLATES & SCREWS</div>
+        </div>
+      </div>
+
+      <!-- Image Treatment -->
+      <div class="sg-card fade-up">
+        <div class="sg-card-title">Image Treatment</div>
+        <div class="treatment-grid">
+          <div class="treatment-item">
+            <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/185560dea-585d-45dc-9fc0-865bfe4ae0d6.png" alt="Product hero">
+            <div class="treatment-label">Product Hero · 4:3</div>
+          </div>
+          <div class="treatment-item">
+            <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/1a151d2b2-d905-41f9-82b0-47d593e7eedc.png" alt="Background">
+            <div class="treatment-label">Background · Soft</div>
+          </div>
+          <div class="treatment-item">
+            <img src="https://image.qwenlm.ai/public_source/4dcbfa73-4453-4c89-81ab-98af497d3934/117e2e5cd-4000-42e7-bf2f-031511bf104c.png" alt="Texture">
+            <div class="treatment-label">Texture · Cellular</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px; font-size: 13px; color: var(--color-gray-700); line-height: 1.7;">
+          <strong style="color: var(--color-dark);">Placement rules:</strong> Product imagery uses soft blue-white gradient backgrounds with translucent hexagonal cellular patterns. All product photos feature dramatic studio lighting with matte titanium finish. Maintain minimum 32px padding around imagery.
+        </div>
+      </div>
+
+      <!-- Icon System -->
+      <div class="sg-card fade-up delay-1">
+        <div class="sg-card-title">Icon System</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Shield</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Clock</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Layers</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Chat</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-accent-red), #E8304A); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Heart</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-accent-gold), #F5C033); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Star</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-gray-700), var(--color-gray-900)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Settings</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 8px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div style="font-size: 10px; color: var(--color-gray-500); font-weight: 600;">Check</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px; padding: 14px; background: var(--color-gray-100); border-radius: var(--radius-sm); font-size: 12px; color: var(--color-gray-700); line-height: 1.6;">
+          <strong>Icon spec:</strong> 24×24 viewBox, 2px stroke, round caps/joins. Primary icons use blue gradient fill; accent icons use red or gold. Always render at 1× and 2× for retina.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner" id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to integrate the refreshed identity?</h2>
+    <p class="cta-desc">All assets are delivered in web-ready SVG/PNG/JPEG formats plus editable Figma and Illustrator source files. Colors and imagery match the corporate palette for seamless CSS integration.</p>
+    <div class="cta-actions">
+      <button class="btn btn-white">
+        Download Asset Package
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button class="btn btn-outline-white">View on Figma</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-mark">S</div>
+        <div class="footer-brand-text">SIS MEDICAL</div>
+      </div>
+      <p class="footer-desc">German Engineering. Better Outcomes. Precision orthopedic implants manufactured in Germany for surgeons worldwide.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">XLOC® Poly Fibula</a>
+        <a href="#" class="footer-link">XLOC® Poly Radius</a>
+        <a href="#" class="footer-link">Locking Screws</a>
+        <a href="#" class="footer-link">Instruments</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About SIS Medical</a>
+        <a href="#" class="footer-link">Quality & Certifications</a>
+        <a href="#" class="footer-link">Careers</a>
+        <a href="#" class="footer-link">News</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">sis-medical.de</a>
+        <a href="#" class="footer-link">sis-medical.co.th</a>
+        <a href="#" class="footer-link">af-ortho.com</a>
+        <a href="#" class="footer-link">Support</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SIS Medical GmbH. All rights reserved.</div>
+    <div class="footer-made-in">
+      <div class="flag-bar">
+        <span class="flag-black"></span>
+        <span class="flag-red"></span>
+        <span class="flag-gold"></span>
+      </div>
+      Made in Germany
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up animations
+  (function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(function(el) {
+      observer.observe(el);
+    });
+  })();
+
+  // Nav background on scroll
+  (function() {
+    var nav = document.querySelector('.nav');
+    var scrollThreshold = 40;
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > scrollThreshold) {
+        nav.style.boxShadow = '0 2px 20px rgba(0,91,170,0.08)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
+
